@@ -1,7 +1,7 @@
 {
-  "release": "2026.10.20-1",
-  "commit": "3c796d3d3142a0d38cbf2b8f3ca6c59a94bde9cb",
-  "note": "많이 쓰는 폴더 순서, 폴더 찾기, 여러 개 선택해서 폴더 이동",
-  "built_at": "2026-10-20T13:35:05.878Z",
-  "latest_migration": "20261019000034_feedback_images.sql"
+  "release": "2026.12.13-1",
+  "commit": "c5abad547e3884ddc37faff0fa8ecc5c15a7c82a",
+  "note": "AI 연결 준비 (운영자에게만 보임)",
+  "built_at": "2026-12-13T07:47:41.414Z",
+  "latest_migration": "20261213000035_ai_links.sql"
 }
