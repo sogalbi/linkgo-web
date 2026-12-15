@@ -1,7 +1,7 @@
 {
-  "release": "2026.12.13-1",
-  "commit": "c5abad547e3884ddc37faff0fa8ecc5c15a7c82a",
-  "note": "AI 연결 준비 (운영자에게만 보임)",
-  "built_at": "2026-12-13T07:47:41.414Z",
-  "latest_migration": "20261213000035_ai_links.sql"
+  "release": "2026.12.15-1",
+  "commit": "20cad96e64b8e08c46e10a5dfa9846221e2461b2",
+  "note": "구글 드라이브 저장 준비 (운영자에게만 보임)",
+  "built_at": "2026-12-15T12:07:54.421Z",
+  "latest_migration": "20261215000036_drive_save.sql"
 }

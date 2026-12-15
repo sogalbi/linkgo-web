@@ -15,7 +15,7 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xzObiAS5DdrIsV04lyrfGc8giP+kLph6ETnYdYroe1g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.youtube.com https://publish.twitter.com https://publish.x.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/nVDO7neoWtfIKMiOkabSNB/vjmz1mf/lu9ac+qwnxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.youtube.com https://publish.twitter.com https://publish.x.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!--
       Only the origin, never the path, goes to other sites: /s/<token> and
@@ -233,6 +233,16 @@
           window.top.location.replace(window.self.location.href);
         } catch (e) {}
       }
+
+      // Back from Google after 구글 드라이브 연결, with a one-time code in the
+      // address. Taken off before the bundle runs: the router would write the
+      // address back, and the Supabase client reads `?code` and `?error` as
+      // its own sign-in returning. src/lib/drive-return.ts takes it from here.
+      if (/\/drive\/?$/.test(location.pathname) && /[?&]state=/.test(location.search)) {
+        window.__linkgoDriveReturn = location.href;
+        history.replaceState(null, '', location.pathname);
+      }
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('/linkgo-web/sw.js').catch(function () {});
@@ -273,6 +283,6 @@
         }
       })();
     </script>
-  <script src="/linkgo-web/_expo/static/js/web/entry-7a61adc083400a4bb18f52784864ecc6.js" defer></script>
+  <script src="/linkgo-web/_expo/static/js/web/entry-1d0c6477bd5db10501e87fc1a4ead161.js" defer></script>
 </body>
 </html>
